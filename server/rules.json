@@ -1,0 +1,30 @@
+{
+  "corsRules": [
+    {
+      "corsRuleName": "allowAllOrigins",
+      "allowedOrigins": ["*", "http://localhost:3000", "https://s3.us-east-005.backblazeb2.com"],
+      "allowedOperations": [
+        "b2_download_file_by_name",
+        "b2_upload_file",
+        "b2_upload_part"
+      ],
+      "allowedHeaders": [
+        "*",
+        "Authorization",
+        "Content-Type",
+        "X-Bz-Part-Number",
+        "X-Bz-Content-Sha1",
+        "X-Bz-Info-Author",
+        "X-Bz-Info-Color"
+      ],
+      "exposeHeaders": [
+        "Content-Length",
+        "Content-Type",
+        "x-bz-content-sha1",
+        "x-bz-file-id",
+        "x-bz-file-name"
+      ],
+      "maxAgeSeconds": 3600
+    }
+  ]
+}
