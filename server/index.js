@@ -3,7 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const app = express();
 const path = require("path");
-const port = 5000;
+const port = process.env.PORT || 5000; // Use environment variable for port
 const request = require("request");
 const bodyParser = require("body-parser");
 const mongoose = require("mongoose");
@@ -64,6 +64,29 @@ mongoose
     console.log(`Database connected at ${MONGOOSE_URL}`);
   })
   .catch((err) => console.log(err));
+
+// Add this endpoint before the static file serving middleware
+app.get("/api/users", async (req, res) => {
+  try {
+    const users = await User.find({});
+    res.json(users);
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: "Failed to retrieve users" });
+  }
+});
+
+// Add this endpoint before the static file serving middleware
+app.delete("/api/users", async (req, res) => {
+  try {
+    const result = await User.deleteMany({});
+    console.log("All users deleted:", result);
+    res.json({ status: "OK", message: "All users deleted" });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ error: "Failed to delete users" });
+  }
+});
 
 app.use("/", express.static(path.join(__dirname, "static")));
 
@@ -214,6 +237,7 @@ app.post("/api/register", async (req, res) => {
     firstName,
     lastName,
     company,
+    email, // Ensure email field is included
   } = req.body;
 
   // Username / Password Validation
@@ -226,51 +250,54 @@ app.post("/api/register", async (req, res) => {
     return res.json({ status: "error", error: "invalid password" });
   }
 
-  // Initialize Role
-  if (role.toLowerCase() === "influencer") {
-    role = {
-      Admin: null,
-      Influencer: 2000,
-      Brand: null,
-    };
-  } else if (role.toLowerCase() === "brand") {
-    role = {
-      Admin: null,
-      Influencer: null,
-      Brand: 3000,
-    };
-  } else if (role.toLowerCase() === "admin") {
-    role = {
-      Admin: 1000,
-      Influencer: null,
-      Brand: null,
-    };
+  if (!email || typeof email !== "string") {
+    return res.json({ status: "error", error: "invalid email" });
   }
+
+  // Initialize Role
+  let roles = {
+    Admin: null,
+    Influencer: null,
+    Brand: null,
+  };
+
+  if (role.toLowerCase() === "influencer") {
+    roles.Influencer = 2000;
+  } else if (role.toLowerCase() === "brand") {
+    roles.Brand = 3000;
+  } else if (role.toLowerCase() === "admin") {
+    roles.Admin = 1000;
+  }
+
+  console.log("Roles initialized:", roles);
 
   const encryptedPwd = await bcrypt.hash(plainTextPwd, 10); // 10 = how slow the algo will be
 
+  console.log("Password encrypted");
+
   // Create a record/document in the User model
   try {
-    const res = await User.create({
+    const userRecord = await User.create({
       username: user,
       password: encryptedPwd,
-      roles: role,
+      roles: roles,
       firstName,
       lastName,
       company,
+      email, // Ensure email field is included
     });
-    console.log("User was created successfully: ", res);
+    console.log("User was created successfully: ", userRecord);
+    res.json({ status: "OK" });
   } catch (err) {
-    console.log(err);
+    console.log("Error creating user:", err);
     if (err.code === 11000) {
       return res.json({
         status: "error",
-        error: "Username already in use!",
+        error: "Username or email already in use!",
       });
     }
     throw err;
   }
-  res.json({ status: "OK" });
 });
 
 // ENDPOINT #2 - USER LOGIN
@@ -278,9 +305,10 @@ app.post("/api/login", async (req, res) => {
   const { user, pwd } = req.body;
   console.log("Server received login request:", user, pwd);
 
-  // Find the User record
-  // .lean() returns a Plain Old Java Object (POJO) instead of the entire
-  const userRecord = await User.findOne({ username: user }).exec();
+  // Find the User record by email or username
+  const userRecord = await User.findOne({
+    $or: [{ email: user }, { username: user }],
+  }).exec();
 
   console.log("User in Database:", userRecord);
 
@@ -314,7 +342,7 @@ app.post("/api/login", async (req, res) => {
     }
   } else {
     console.log("inside the err2");
-    return res.json({ status: "error" });
+    return res.json({ status: "error", error: "Invalid password" });
   }
 });
 
@@ -598,7 +626,7 @@ app.post("/api/createproject", async (req, res) => {
     const brandRepRecord = await findUser(_id);
     console.log("Brand Rep Record", user, _id, brandRepRecord);
 
-    if (!brandRepRecord?.roles?.Influencer == 2000) {
+    if (!brandRepRecord?.roles?.Brand == 3000) {
       return res.json({
         status: "error",
         error: "You do not have authority to create a project",
@@ -1040,6 +1068,25 @@ app.post("/api/payment", async (req, res) => {
       message: error.raw.message,
       success: false,
     });
+  }
+});
+
+// Add this endpoint to update user roles
+app.put("/api/updateuserrole", async (req, res) => {
+  const { user, roles } = req.body;
+  try {
+    const userRecord = await User.findOneAndUpdate(
+      { username: user },
+      { roles: roles },
+      { new: true }
+    );
+    if (!userRecord) {
+      return res.status(404).json({ status: "error", error: "User not found" });
+    }
+    res.json({ status: "OK", user: userRecord });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ status: "error", error: "Failed to update user roles" });
   }
 });
 

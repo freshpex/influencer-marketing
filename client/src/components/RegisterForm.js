@@ -1,5 +1,4 @@
-import React from "react";
-import { useRef, useState, useEffect } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import {
   faCheck,
@@ -11,7 +10,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import axios from "../api/axios";
 import "../styles/register.scss";
 
-// const USER_REGEX = /^[A-z][A-z0-9-_]{3,23}$/;
 const PWD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%]).{8,24}$/;
 const REGISTER_URL = "/api/register";
 
@@ -21,50 +19,42 @@ const RegisterForm = ({
   handleShowForms,
   role,
 }) => {
-  const navigate = useNavigate(); // to use the navigate hook
-
-  // returns a mutable object whose .current is initialized to the passed argument
-  const userRef = useRef();
+  const navigate = useNavigate();
   const errRef = useRef();
-  // state for user input
-  const [user, setUser] = useState("");
-  const [validName, setValidName] = useState(false);
-  const [userFocus, setUserFocus] = useState(false);
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-
-  // state for password input
-  const [pwd, setPwd] = useState("");
+  const [formData, setFormData] = useState({
+    user: "",
+    pwd: "",
+    firstName: "",
+    lastName: "",
+    company: "",
+    email: "",
+  });
   const [validPwd, setValidPwd] = useState(false);
-  const [pwdFocus, setPwdFocus] = useState(false);
-  // state for password confirmation
-  const [matchPwd, setMatchPwd] = useState("");
   const [validMatch, setValidMatch] = useState(false);
-  const [matchFocus, setMatchFocus] = useState(false);
-  //   state for  successful registration
   const [errMsg, setErrMsg] = useState("");
   const [success, setSuccess] = useState(false);
-  // other user props
-
-  const [company, setCompany] = useState("");
-
-  // Form Pages
   const [showInfluencerPageOne, setShowInfluencerPageOne] = useState(true);
   const [showBrandPageOne, setShowBrandPageOne] = useState(true);
-  const [showBrandPageTwo, setShowBrandPageTwo] = useState(true);
+  const [showBrandPageTwo, setShowBrandPageTwo] = useState(false);
 
   useEffect(() => {
-    const result = PWD_REGEX.test(pwd);
+    const result = PWD_REGEX.test(formData.pwd);
     setValidPwd(result);
-    // password confirmation
-    const match = pwd === matchPwd;
+    const match = formData.pwd === formData.matchPwd;
     setValidMatch(match);
-  }, [pwd, matchPwd]);
+  }, [formData.pwd, formData.matchPwd]);
 
-  //   Set Error Message
   useEffect(() => {
     setErrMsg("");
-  }, [user, pwd, matchPwd]);
+  }, [formData.user, formData.pwd, formData.matchPwd]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevData) => ({
+      ...prevData,
+      [name]: value,
+    }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -72,24 +62,16 @@ const RegisterForm = ({
     setShowBrandPageOne(false);
     console.log("inside handle submit");
 
-    // If register button is hacked, validate username/pwd again here and in backend
-    // const v1 = USER_REGEX.test(user);
-    const v2 = PWD_REGEX.test(pwd);
+    const v2 = PWD_REGEX.test(formData.pwd);
     if (!v2) {
       setErrMsg("Invalid Entry");
       return;
     }
-    // To skip backend - uncomment the next 2 lines.
-    // setSuccess(true);
-    // console.log(user, pwd);
+
     try {
       const payload = JSON.stringify({
-        user,
-        pwd,
+        ...formData,
         role,
-        company,
-        firstName,
-        lastName,
       });
       console.log(payload);
       const response = await axios.post(REGISTER_URL, payload, {
@@ -101,11 +83,14 @@ const RegisterForm = ({
       console.log(response);
       if (response.status === 200) {
         setSuccess(true);
-        // // Clear form inputs
-        setUser("");
-        setPwd("");
-        setCompany("");
-        setMatchPwd("");
+        setFormData({
+          user: "",
+          pwd: "",
+          firstName: "",
+          lastName: "",
+          company: "",
+          email: "",
+        });
       } else {
         alert(response.status);
       }
@@ -120,6 +105,13 @@ const RegisterForm = ({
       errRef.current.focus();
     }
   };
+
+  const handleNextPage = (e) => {
+    e.preventDefault();
+    setShowBrandPageOne(false);
+    setShowBrandPageTwo(true);
+  };
+
   return (
     <>
       {success ? (
@@ -138,7 +130,6 @@ const RegisterForm = ({
         </section>
       ) : (
         <>
-          {/* Influencer Sign Up Form */}
           {showInfluencerForm && !showBrandForm ? (
             <section className="landing__container-left">
               <p
@@ -177,10 +168,9 @@ const RegisterForm = ({
                     <input
                       type="text"
                       id="firstName"
+                      name="firstName"
                       autoComplete="off"
-                      onChange={(e) => {
-                        setFirstName(e.target.value);
-                      }}
+                      onChange={handleChange}
                       required
                       placeholder="first name"
                       className="register-form__input"
@@ -191,28 +181,36 @@ const RegisterForm = ({
                     <input
                       type="text"
                       id="lastName"
+                      name="lastName"
                       autoComplete="off"
-                      onChange={(e) => {
-                        setLastName(e.target.value);
-                      }}
+                      onChange={handleChange}
                       required
                       placeholder="last name"
                       className="register-form__input"
                     />
                     <label htmlFor="username" className="register-form__label">
-                      Email:
+                      Username:
+                    </label>
+                    <input
+                      type="username"
+                      id="username"
+                      name="user"
+                      autoComplete="off"
+                      onChange={handleChange}
+                      required
+                      placeholder="Username"
+                      className="register-form__input"
+                    />
+                    <label htmlFor="email" className="register-form__label">
+                      Email
                     </label>
                     <input
                       type="email"
-                      id="username"
-                      ref={userRef}
+                      id="email"
+                      name="email"
                       autoComplete="off"
-                      onChange={(e) => {
-                        setUser(e.target.value);
-                      }}
+                      onChange={handleChange}
                       required
-                      onFocus={() => setUserFocus(true)}
-                      onBlur={() => setUserFocus(false)}
                       placeholder="email"
                       className="register-form__input"
                     />
@@ -225,7 +223,7 @@ const RegisterForm = ({
                         <span className={validPwd ? "valid" : "hide"}>
                           <FontAwesomeIcon icon={faCheck} />
                         </span>
-                        <span className={validPwd || !pwd ? "hide" : "invalid"}>
+                        <span className={validPwd || !formData.pwd ? "hide" : "invalid"}>
                           <FontAwesomeIcon icon={faTimes} />
                         </span>
                       </label>
@@ -234,14 +232,11 @@ const RegisterForm = ({
                     <input
                       type="password"
                       id="password"
-                      onChange={(e) => {
-                        setPwd(e.target.value);
-                      }}
+                      name="pwd"
+                      onChange={handleChange}
                       required
                       aria-invalid={validPwd ? "false" : "true"}
                       aria-describedby="pwdnote"
-                      onFocus={() => setPwdFocus(true)}
-                      onBlur={() => setPwdFocus(false)}
                       placeholder="password"
                       className="register-form__input register-form__input--password"
                     />
@@ -255,12 +250,12 @@ const RegisterForm = ({
                     >
                       Confirm Password:
                       <span
-                        className={validMatch && matchPwd ? "valid" : "hide"}
+                        className={validMatch && formData.matchPwd ? "valid" : "hide"}
                       >
                         <FontAwesomeIcon icon={faCheck} />
                       </span>
                       <span
-                        className={validMatch || !matchPwd ? "hide" : "invalid"}
+                        className={validMatch || !formData.matchPwd ? "hide" : "invalid"}
                       >
                         <FontAwesomeIcon icon={faTimes} />
                       </span>
@@ -268,15 +263,14 @@ const RegisterForm = ({
                     <input
                       type="password"
                       id="confirm_pwd"
-                      onChange={(e) => setMatchPwd(e.target.value)}
+                      name="matchPwd"
+                      onChange={handleChange}
                       required
                       aria-invalid={validMatch ? "false" : "true"}
                       aria-describedby="confirmnote"
-                      onFocus={() => setMatchFocus(true)}
-                      onBlur={() => setMatchFocus(false)}
                       placeholder="confirm password"
                       className={
-                        validMatch || !matchPwd
+                        validMatch || !formData.matchPwd
                           ? "register-form__input"
                           : "register-form__input--invalid"
                       }
@@ -305,8 +299,6 @@ const RegisterForm = ({
           ) : (
             ""
           )}
-
-          {/* Brand Sign Up Form */}
 
           {showBrandForm && !showInfluencerForm ? (
             <section className="landing__container-left">
@@ -337,9 +329,9 @@ const RegisterForm = ({
                 micro-influencers, perfect for your next campaign.
               </p>
               <h4 className="register__subheader">Create an Account</h4>
-              {showInfluencerPageOne ? (
+              {showBrandPageOne ? (
                 <>
-                  <form onSubmit={handleSubmit} className="register-form">
+                  <form onSubmit={handleNextPage} className="register-form">
                     <div className="label-row-container label-row-container--justify-left">
                       <div className="label-row-container__col label-row-container__col--half">
                         <label
@@ -351,10 +343,9 @@ const RegisterForm = ({
                         <input
                           type="text"
                           id="firstName"
+                          name="firstName"
                           autoComplete="off"
-                          onChange={(e) => {
-                            setFirstName(e.target.value);
-                          }}
+                          onChange={handleChange}
                           required
                           placeholder="first name"
                           className="register-form__input"
@@ -370,10 +361,9 @@ const RegisterForm = ({
                         <input
                           type="text"
                           id="lastName"
+                          name="lastName"
                           autoComplete="off"
-                          onChange={(e) => {
-                            setLastName(e.target.value);
-                          }}
+                          onChange={handleChange}
                           required
                           placeholder="last name"
                           className="register-form__input"
@@ -382,19 +372,28 @@ const RegisterForm = ({
                     </div>
 
                     <label htmlFor="username" className="register-form__label">
-                      Email:
+                      Username:
                     </label>
                     <input
                       type="email"
                       id="username"
-                      ref={userRef}
+                      name="user"
                       autoComplete="off"
-                      onChange={(e) => {
-                        setUser(e.target.value);
-                      }}
+                      onChange={handleChange}
                       required
-                      onFocus={() => setUserFocus(true)}
-                      onBlur={() => setUserFocus(false)}
+                      placeholder="Username"
+                      className="register-form__input"
+                    />
+                    <label htmlFor="email" className="register-form__label">
+                      Email
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      autoComplete="off"
+                      onChange={handleChange}
+                      required
                       placeholder="email"
                       className="register-form__input"
                     />
@@ -404,15 +403,27 @@ const RegisterForm = ({
                     <input
                       type="text"
                       id="company"
+                      name="company"
                       autoComplete="off"
-                      onChange={(e) => {
-                        setCompany(e.target.value);
-                      }}
+                      onChange={handleChange}
                       required
                       placeholder="company"
                       className="register-form__input"
                     />
 
+                    <div className="flex-col-center">
+                      <button className="register__btn-cta">
+                        Next
+                      </button>
+                    </div>
+                  </form>
+                </>
+              ) : (
+                ""
+              )}
+              {showBrandPageTwo ? (
+                <>
+                  <form onSubmit={handleSubmit} className="register-form">
                     <div className="register-form__label-row-container">
                       <label
                         htmlFor="password"
@@ -422,7 +433,7 @@ const RegisterForm = ({
                         <span className={validPwd ? "valid" : "hide"}>
                           <FontAwesomeIcon icon={faCheck} />
                         </span>
-                        <span className={validPwd || !pwd ? "hide" : "invalid"}>
+                        <span className={validPwd || !formData.pwd ? "hide" : "invalid"}>
                           <FontAwesomeIcon icon={faTimes} />
                         </span>
                       </label>
@@ -431,25 +442,21 @@ const RegisterForm = ({
                     <input
                       type="password"
                       id="password"
-                      onChange={(e) => {
-                        setPwd(e.target.value);
-                      }}
+                      name="pwd"
+                      onChange={handleChange}
                       required
                       aria-invalid={validPwd ? "false" : "true"}
                       aria-describedby="pwdnote"
-                      onFocus={() => setPwdFocus(true)}
-                      onBlur={() => setPwdFocus(false)}
                       placeholder="password"
                       className="register-form__input register-form__input--password"
                     />
                     <p
                       id="uidnote"
-                      className="register-form__instructions"
-                      // className={
-                      //   !validPwd
-                      //     ? "register-form__instructions"
-                      //     : "register-form__instructions--offscreen"
-                      // }
+                      className={
+                        !validPwd
+                          ? "register-form__instructions"
+                          : "register-form__instructions--offscreen"
+                      }
                     >
                       Use 8 or more characters with at least one upper case
                       letter, lower case letter, number, and special character.
@@ -460,12 +467,12 @@ const RegisterForm = ({
                     >
                       Confirm Password:
                       <span
-                        className={validMatch && matchPwd ? "valid" : "hide"}
+                        className={validMatch && formData.matchPwd ? "valid" : "hide"}
                       >
                         <FontAwesomeIcon icon={faCheck} />
                       </span>
                       <span
-                        className={validMatch || !matchPwd ? "hide" : "invalid"}
+                        className={validMatch || !formData.matchPwd ? "hide" : "invalid"}
                       >
                         <FontAwesomeIcon icon={faTimes} />
                       </span>
@@ -473,15 +480,14 @@ const RegisterForm = ({
                     <input
                       type="password"
                       id="confirm_pwd"
-                      onChange={(e) => setMatchPwd(e.target.value)}
+                      name="matchPwd"
+                      onChange={handleChange}
                       required
                       aria-invalid={validMatch ? "false" : "true"}
                       aria-describedby="confirmnote"
-                      onFocus={() => setMatchFocus(true)}
-                      onBlur={() => setMatchFocus(false)}
                       placeholder="confirm password"
                       className={
-                        validMatch || !matchPwd
+                        validMatch || !formData.matchPwd
                           ? "register-form__input"
                           : "register-form__input--invalid"
                       }

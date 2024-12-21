@@ -1,26 +1,21 @@
-import React from "react";
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState } from "react";
+import { Outlet } from "react-router-dom";
 import "../styles/register.scss";
 import influencerHeadshot from "../assets/register/black-model-afro.png";
 import signUpImg from "../assets/signup.png";
 import RegisterForm from "./RegisterForm";
 import RegisterSelect from "./RegisterSelect";
 import Links from "./Links";
-import { Outlet } from "react-router-dom";
 
 const Register = () => {
-  const navigate = useNavigate(); // to use the navigate hook
-
   // Landing page
   const [showLanding, setShowLanding] = useState(true);
   const [showRegisterSelect, setShowRegisterSelect] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [showInfluencerForm, setShowInfluencerForm] = useState(false);
   const [showBrandForm, setShowBrandForm] = useState(false);
-  const [success, setSuccess] = useState(false);
 
-  // Change the state basewd on the child elements
+  // Change the state based on the child elements
   const handleShowForms = (e, form) => {
     e.preventDefault();
 
@@ -59,7 +54,7 @@ const Register = () => {
                 ) : (
                   ""
                 )}
-                {/* Show the Influencer Page */}
+                {/* Show the Influencer or Brand Form */}
                 {showForm ? (
                   <RegisterForm
                     showInfluencerForm={showInfluencerForm}
@@ -71,19 +66,21 @@ const Register = () => {
                   ""
                 )}
               </div>
-              {!showInfluencerForm && !showBrandForm ? (
-                <img
-                  src={influencerHeadshot}
-                  alt="headshot of a model in a black coat"
-                  className="landing__img-right"
-                />
-              ) : (
-                <img
-                  src={signUpImg}
-                  alt="headshot of a model in a black coat"
-                  className="landing__img-right"
-                />
-              )}
+              <div className="landing__img-container">
+                {!showInfluencerForm && !showBrandForm ? (
+                  <img
+                    src={influencerHeadshot}
+                    alt="headshot of a model in a black coat"
+                    className="landing__img-right"
+                  />
+                ) : (
+                  <img
+                    src={signUpImg}
+                    alt="headshot of a model in a black coat"
+                    className="landing__img-right"
+                  />
+                )}
+              </div>
             </section>
           ) : (
             ""

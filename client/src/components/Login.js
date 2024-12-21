@@ -251,18 +251,14 @@ const Login = () => {
                 </p>
               </div>
             </form>
-
-            {/* Demo Log-in */}
-            {/* <button onClick={handleSubmitInfluencer} >
-            Login as an Influencer
-          </button> */}
-            {/* <button onClick={testSubmit}>Testing</button> */}
           </div>
-          <img
-            src={loginImg}
-            alt="black model with curly hair with left arm raised with a blue dress short hanging over her shoulders wearing a white tanktop"
-            className="login__img-right"
-          />
+          <div className="login__img-container">
+            <img
+              src={loginImg}
+              alt="black model with curly hair with left arm raised with a blue dress short hanging over her shoulders wearing a white tanktop"
+              className="login__img-right"
+            />
+          </div>
         </section>
       </div>
     </main>
