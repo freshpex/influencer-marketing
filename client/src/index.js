@@ -5,6 +5,7 @@ import { AuthProvider } from "./context/AuthProvider";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./styles/links.scss";
 import "./index.scss";
+import "./styles/spinner.scss";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(

@@ -31,7 +31,7 @@ const { promisify } = require("util");
 const randomBytes = promisify(crypto.randomBytes);
 app.use(
   cors({
-    origin: ["http://localhost:3000", process.env.B2_ENDPOINT_URL],
+    origin: ["http://localhost:3000", process.env.B2_ENDPOINT_URL, "influencercolab.vercel.app", "influencer-gamma.vercel.app"],
     credentials: true,
   })
 );

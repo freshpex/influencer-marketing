@@ -35,7 +35,7 @@ const OVERLAY_STYLES = {
 
 const Dashboard = () => {
   const { user, currentProjects } = useFetchUserAndProjects();
-  const { auth } = useAuth(AuthContext);
+  const { auth, setAuth } = useAuth(AuthContext);
   const navigate = useNavigate(); // to use the navigate hook
 
   // Open Modals
@@ -52,6 +52,13 @@ const Dashboard = () => {
     setProjectModal(project);
     setShowModal(true);
   };
+
+  const handleLogout = () => {
+    setAuth({});
+    localStorage.removeItem("auth");
+    navigate("/login");
+  };
+
   return (
     <>
       <section className="dashboard">
@@ -140,12 +147,12 @@ const Dashboard = () => {
 
               <div className="dashboard-header-right">
                 <FontAwesomeIcon icon={faBell} className="icon-medium" />
-                <Link to="/login" className="link link--dark">
+                <button onClick={handleLogout} className="link link--dark">
                   <FontAwesomeIcon
                     icon={faArrowRightFromBracket}
                     className="icon-medium"
                   />
-                </Link>
+                </button>
                 {user.avatar ? (
                   <Link
                     to="/updateprofile"

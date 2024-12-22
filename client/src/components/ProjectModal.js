@@ -438,44 +438,6 @@ const ProjectModal = ({
                     ""
                   )}
                 </section>
-
-                {/* <div className="comments-container">
-                  {project.status !== "Reviewing Contract" &&
-                  project.status !== "no influencer assigned" ? (
-                    <button
-                      onClick={() => {
-                        setShowProjectComments(!showProjectComments);
-                      }}
-                      className="form__btn-dotted form__btn-dotted--medium"
-                    >
-                      {!showProjectComments ? "Show Comments" : "Hide Comments"}
-                    </button>
-                  ) : (
-                    ""
-                  )}
-
-                  {project.commentList && showProjectComments ? (
-                    <div className="comment-list">
-                      <h3 className="comment-list__header">Recent Activity</h3>
-                      {[...project.commentList].reverse().map((comment) => {
-                        const commentArr = comment.split("m: ");
-                        const date = commentArr[0] + "m";
-                        const commentOne = commentArr[1];
-                        const commentTwo = commentArr[2];
-                        return (
-                          <div className="comment-list__comment">
-                            <p className="bold">{date}</p>
-                            <p>{commentOne}</p>
-                            <br />
-                            {commentTwo ? <p>{commentTwo}</p> : ""}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    ""
-                  )}
-                </div> */}
               </>
             ) : (
               ""
