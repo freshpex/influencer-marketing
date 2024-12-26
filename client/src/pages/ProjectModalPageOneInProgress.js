@@ -32,10 +32,17 @@ const ProjectModalPageOneInProgress = ({
   const [isFilePicked, setIsFilePicked] = useState(false);
   const [awsImage, setAwsImage] = useState("");
   const [project, setProject] = useState("");
+  const [errMsg, setErrMsg] = useState("");
 
   const uploadImgFileHandler = (e) => {
-    setSelectedFile(e.target.files[0]);
-    setIsFilePicked(true);
+    const file = e.target.files[0];
+    const validImageTypes = ["image/png", "image/jpeg", "image/gif"];
+    if (file && validImageTypes.includes(file.type)) {
+      setSelectedFile(file);
+      setIsFilePicked(true);
+    } else {
+      setErrMsg("Invalid file type. Please upload a PNG, JPEG, or GIF image.");
+    }
   };
 
   const handleAwsUpload = async (e, type) => {
@@ -47,21 +54,21 @@ const ProjectModalPageOneInProgress = ({
 
     try {
       const res = await axios.get("/api/s3");
-      const { uploadURL } = res.data;
+      const { uploadURL, publicURL } = res.data;
       console.log("got the secure url from Supabase S3", uploadURL);
 
       await fetch(uploadURL, {
         method: "PUT",
         headers: {
-          "Content-Type": "multipart/form-data",
+          "Content-Type": file.type,
         },
         body: file,
       });
 
       if (type === "image") {
-        const imageURL = uploadURL.split("?")[0];
-        setAwsImage(imageURL);
-        updateProjectExamples(imageURL);
+        console.log(publicURL);
+        setAwsImage(publicURL);
+        updateProjectExamples(publicURL);
       }
     } catch (error) {
       console.log(error);

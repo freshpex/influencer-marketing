@@ -95,7 +95,7 @@ const UpdateProfile = () => {
 
     try {
       const res = await axios.get("/api/s3");
-      const { uploadURL } = res.data;
+      const { uploadURL, publicURL } = res.data;
       console.log("got the secure url from Supabase S3", uploadURL);
 
       await fetch(uploadURL, {
@@ -106,16 +106,15 @@ const UpdateProfile = () => {
         body: file,
       });
 
-      const fileURL = uploadURL.split("?")[0];
-      console.log(fileURL);
+      console.log(publicURL);
 
       if (type === "image") {
-        setAwsImage(fileURL);
-        updateUserAvatar(fileURL);
+        setAwsImage(publicURL);
+        updateUserAvatar(publicURL);
       }
 
       if (type === "pdf") {
-        updateUserMediaKit(fileURL);
+        updateUserMediaKit(publicURL);
         setSuccessMsg("✅ File was uploaded!");
       }
     } catch (error) {
@@ -125,8 +124,14 @@ const UpdateProfile = () => {
   };
 
   const uploadImgFileHandler = (e) => {
-    setSelectedFile(e.target.files[0]);
-    setIsFilePicked(true);
+    const file = e.target.files[0];
+    const validImageTypes = ["image/png", "image/jpeg", "image/gif"];
+    if (file && validImageTypes.includes(file.type)) {
+      setSelectedFile(file);
+      setIsFilePicked(true);
+    } else {
+      setErrMsg("Invalid file type. Please upload a PNG, JPEG, or GIF image.");
+    }
   };
 
   const updateUserAvatar = async (imageID) => {
@@ -142,6 +147,10 @@ const UpdateProfile = () => {
         withCredentials: true,
       });
       setUploadAvatarSuccess(true);
+      if (response.status === 200) {
+      } else {
+        alert(response.status);
+      }
     } catch (err) {
       console.log(err);
     }
@@ -346,9 +355,16 @@ const UpdateProfile = () => {
                     )}
                     {isFilePicked && selectedFile.type !== "image/png" ? (
                       <div>
-                        <p className="update-profile__error">
-                          Error: The file uploaded is not a .png image!
-                        </p>
+                        {errMsg ? (
+                          <p
+                            aria-live="assertive"
+                            className="update-profile__error"
+                          >
+                            {errMsg}
+                          </p>
+                        ) : (
+                          ""
+                        )}
                       </div>
                     ) : (
                       ""

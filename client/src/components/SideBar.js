@@ -20,7 +20,7 @@ const SideBar = ({
   return (
     <>
       <div className="lg:hidden">
-        <button onClick={toggleSidebar} className="text-white p-2">
+        <button onClick={toggleSidebar} className= {`text-myPurple p-2 `} >  
           {isOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
         </button>
       </div>
@@ -28,8 +28,10 @@ const SideBar = ({
       {isOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-75 z-50 flex flex-col items-center justify-center text-white">
           <button
+            color="purple"
+            bg="purple"
             onClick={toggleSidebar}
-            className="absolute top-4 right-4 text-white"
+            className="absolute top-4 right-4 text-myPurple"
           >
             <FaTimes size={24} />
           </button>

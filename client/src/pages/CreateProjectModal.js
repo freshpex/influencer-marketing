@@ -278,13 +278,19 @@ const CreateProjectModal = ({
   const [selectedFile, setSelectedFile] = useState();
   const [isFilePicked, setIsFilePicked] = useState(false);
   const [awsImage, setAwsImage] = useState("");
+  const [errMsg, setErrMsg] = useState("");
   // holds the new project ID after succesful project creation
   const [project, setProject] = useState("");
 
   const uploadImgFileHandler = (e) => {
-    console.log("file was chosen", e.target.files[0]);
-    setSelectedFile(e.target.files[0]);
-    setIsFilePicked(true);
+    const file = e.target.files[0];
+    const validImageTypes = ["image/png", "image/jpeg", "image/gif"];
+    if (file && validImageTypes.includes(file.type)) {
+      setSelectedFile(file);
+      setIsFilePicked(true);
+    } else {
+      setErrMsg("Invalid file type. Please upload a PNG, JPEG, or GIF image.");
+    }
   };
 
   const handleAwsUpload = async (e, type) => {
@@ -296,7 +302,7 @@ const CreateProjectModal = ({
 
     try {
       const res = await axios.get("/api/s3");
-      const { uploadURL } = res.data;
+      const { uploadURL, publicURL } = res.data;
       console.log("got the secure url from Supabase S3", uploadURL);
 
       await fetch(uploadURL, {
@@ -308,12 +314,8 @@ const CreateProjectModal = ({
       });
 
       if (type === "image") {
-        const imageURL = uploadURL.split("?")[0];
-        console.log(imageURL);
-
-        setAwsImage(imageURL);
-
-        updateProjectExamples(imageURL);
+        setAwsImage(publicURL);
+        updateProjectExamples(publicURL);
       }
     } catch (error) {
       console.log(error);

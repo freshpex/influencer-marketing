@@ -3,24 +3,21 @@ require("dotenv").config();
 const express = require("express");
 const app = express();
 const path = require("path");
-const port = process.env.PORT || 5000; // Use environment variable for port
+const port = process.env.PORT || 5000;
 const request = require("request");
 const bodyParser = require("body-parser");
 const mongoose = require("mongoose");
-const User = require("./model/user"); // Document (model instance)
+const User = require("./model/user");
 const Project = require("./model/project");
 const Image = require("./model/image");
-const cors = require("cors"); // allow frontend to make requests to backend on different origins
-const bcrypt = require("bcryptjs"); //password hasher
+const cors = require("cors");
+const bcrypt = require("bcryptjs");
 // const { resourceLimits } = require("worker_threads");
 const jwt = require("jsonwebtoken");
-// Very sensitive - keep safe.
 const JWT_SECRET_KEY = "mv(3jfoa.@01va(Adup";
 const MONGOOSE_URL = process.env.MONGOOSE_URL;
 const moment = require("moment");
-// Stripe
 const stripe = require("stripe")(process.env.STRIPE_SECRET_TEST);
-// Upload Images
 const multer = require("multer");
 const fs = require("fs");
 let FormData = require("form-data");
@@ -29,46 +26,8 @@ const aws = require("aws-sdk");
 const crypto = require("crypto");
 const { promisify } = require("util");
 const randomBytes = promisify(crypto.randomBytes);
-const { createClient } = require("@supabase/supabase-js");
-
-// Supabase Configuration
-const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_KEY);
-const bucketName = process.env.SUPABASE_BUCKET_NAME;
-
-// Multer configuration for handling file uploads
-const storage = multer.memoryStorage(); // Stores files in memory for upload
-const upload = multer({ storage: storage });
-
-// Helper function to upload a file to Supabase
-async function uploadToSupabase(file) {
-  try {
-    const { data, error } = await supabase.storage
-      .from(bucketName)
-      .upload(file.originalname, file.buffer, {
-        contentType: file.mimetype,
-        upsert: true, // Overwrite existing files
-      });
-
-    if (error) throw error;
-
-    // Get the public URL of the file
-    const { publicUrl } = supabase.storage.from(bucketName).getPublicUrl(file.originalname);
-    return { publicUrl };
-  } catch (err) {
-    console.error("Error uploading file to Supabase:", err);
-    throw new Error("File upload failed");
-  }
-}
-
-// Configure AWS SDK for Supabase S3-compatible storage
-const s3 = new aws.S3({
-  endpoint: process.env.SUPABASE_S3_ENDPOINT, // Supabase S3 endpoint
-  region: process.env.SUPABASE_S3_REGION, // Region (default is us-west-1)
-  accessKeyId: process.env.SUPABASE_S3_KEY_ID, // Access ID
-  secretAccessKey: process.env.SUPABASE_S3_SECRET_KEY, // Secret Key
-  s3ForcePathStyle: true, // Required for S3 compatibility
-  signatureVersion: "v4", // Use AWS Signature Version 4
-});
+const { S3Client, PutObjectCommand } = require('@aws-sdk/client-s3');
+const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
 
 app.use(
   cors({
@@ -135,61 +94,106 @@ app.listen(port, () => {
   console.log(`Server is online at Port ${port}`);
 });
 
-app.post("/api/uploadimage", upload.single('file'), async (req, res) => {
-  const file = req.file; // Use multer for file handling
-
-  try {
-    const params = {
-      Bucket: process.env.SUPABASE_S3_BUCKET_NAME,
-      Key: `uploads/${file.originalname}`, // Path and file name
-      Body: file.buffer, // File data
-      ContentType: file.mimetype, // File MIME type
-    };
-
-    const data = await s3.upload(params).promise();
-    res.json({ publicUrl: data.Location });
-  } catch (err) {
-    console.error("Error uploading file:", err);
-    res.status(500).send({ error: "Error uploading file" });
-  }
+// Multer Storage for Files
+const storage = multer.diskStorage({
+  destination: (req, res, cb) => {
+    cb(null, "uploads");
+  },
+  filename: (req, file, cb) => {
+    cb(null, file.originalname);
+  },
 });
 
+// use the diskStorage from above
+const maxSize = 2 * 1024 * 1024; // 2.09MB
+const upload = multer({
+  storage: storage,
+  limits: { fileSize: maxSize },
+});
+
+// Supabase S3 Client Configuration
+const s3 = new S3Client({
+  forcePathStyle: true,
+  region: process.env.SUPABASE_S3_REGION,
+  endpoint: process.env.SUPABASE_S3_ENDPOINT,
+  credentials: {
+    accessKeyId: process.env.SUPABASE_S3_KEY_ID,
+    secretAccessKey: process.env.SUPABASE_S3_SECRET_KEY,
+  },
+});
+
+// Amazon S3 Bucket Middleware
+async function generateUploadURL() {
+  try {
+    const rawBytes = await randomBytes(16);
+    const imageName = rawBytes.toString("hex");
+
+    const params = {
+      Bucket: process.env.SUPABASE_BUCKET_NAME,
+      Key: imageName,
+    };
+
+    console.log("Generating upload URL with params:", params);
+
+    const command = new PutObjectCommand(params);
+    const uploadURL = await getSignedUrl(s3, command);
+
+    const publicURL = `https://lgmmxphroakkyvhjrjey.supabase.co/storage/v1/object/public/${process.env.SUPABASE_BUCKET_NAME}/${imageName}`;
+
+    console.log("Generated upload URL:", uploadURL);
+    console.log("Generated public URL:", publicURL);
+
+    return { uploadURL, publicURL };
+  } catch (error) {
+    console.error("Error generating upload URL:", error);
+    throw error;
+  }
+}
 
 app.get("/api/s3", async (req, res) => {
+  console.log("inside api/s3");
   try {
-    const params = {
-      Bucket: process.env.SUPABASE_S3_BUCKET_NAME,
-      Key: `uploads/${Date.now()}-file.txt`, // Customize the file path and name
-      Expires: 60, // URL expiration time in seconds
-    };
-
-    const uploadURL = await s3.getSignedUrlPromise("putObject", params);
-    res.json({ uploadURL });
-  } catch (err) {
-    console.error("Error generating signed URL:", err);
-    res.status(500).send({ error: "Error generating signed URL" });
+    const { uploadURL, publicURL } = await generateUploadURL();
+    res.send({ uploadURL, publicURL });
+  } catch (error) {
+    console.error("Error generating upload URL", error);
+    res.status(500).send({ error: "Error generating upload URL" });
   }
 });
 
+// DEPRECATED - TO UPLOAD IMAGES MANUALLY ON POSTMAN
+app.post("/api/uploadimage", upload.single("avatar"), async (req, res) => {
+  const file = req.file;
 
-app.get("/api/getimage", async (req, res) => {
-  const { imageName } = req.query;
-
+  let imageID;
   try {
-    const params = {
-      Bucket: process.env.SUPABASE_S3_BUCKET_NAME,
-      Key: `uploads/${imageName}`, // Path and file name
-    };
-
-    const file = await s3.getObject(params).promise();
-    res.setHeader("Content-Type", file.ContentType);
-    res.send(file.Body);
+    const res = await Image.create({
+      name: file.filename,
+      img: {
+        data: fs.readFileSync("uploads/" + req.file.filename),
+        contentType: "image/png",
+      },
+    });
+    // Get the Image ID
+    console.log("image was saved", res._id);
+    imageID = res._id;
+    // Return the image Id
   } catch (err) {
-    console.error("Error fetching file:", err);
-    res.status(500).send({ error: "Error fetching file" });
+    console.log(err);
   }
+
+  res.json({ data: imageID, status: "OK" });
 });
 
+// DEPRECATED - TO UPLOAD IMAGES MANUALLY ON POSTMAN
+app.post("/api/getimage", async (req, res) => {
+  const { imageID } = req.body;
+  // const allData = await Image.find({});
+  const imageData = await Image.findOne({ _id: imageID }).exec();
+  console.log("imageData found", imageData);
+  // res.json(imageData);
+  res.json({ data: imageData, status: "OK" });
+});
 
 // Test Endpoint
 app.get("/", (req, res) => {
