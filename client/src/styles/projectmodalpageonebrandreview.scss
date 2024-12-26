@@ -1,0 +1,99 @@
+.project-modal-page-one-brand-review {
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+
+  .to-do {
+    display: flex;
+    justify-content: space-between;
+
+    &-left,
+    &-right {
+      width: 48%;
+    }
+
+    .form__label {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    .btn-container {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+
+      &--gap {
+        gap: 1.5rem;
+      }
+
+      .btn-cta {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+        background-color: #007bff;
+        color: #fff;
+        transition: background-color 0.3s ease;
+
+        &--transparent {
+          background-color: transparent;
+          color: #007bff;
+          border: 1px solid #007bff;
+        }
+
+        &--small {
+          padding: 0.5rem 1rem;
+        }
+
+        &:hover {
+          background-color: #0056b3;
+        }
+      }
+
+      .flex-col-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-dark {
+        background-color: #333;
+        color: #fff;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        border-radius: 5px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+          background-color: #555;
+        }
+      }
+
+      .btn-page-five {
+        margin-top: 1rem;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+
+    .to-do {
+      flex-direction: column;
+
+      &-left,
+      &-right {
+        width: 100%;
+      }
+    }
+  }
+}

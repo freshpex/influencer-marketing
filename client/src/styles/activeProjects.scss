@@ -1,0 +1,77 @@
+.project-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  padding: 1rem;
+
+  .dashboard__btn {
+    background-color: #fff;
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.2s ease-in-out;
+    width: 100%;
+    max-width: 300px;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+
+    .img-container {
+      position: relative;
+
+      &__img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      &__text {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background-color: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        padding: 0.5rem;
+        border-radius: 4px;
+        font-size: 0.875rem;
+      }
+    }
+
+    .project-container__text-container {
+      padding: 1rem;
+
+      &--company {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #343a40;
+      }
+
+      &--title {
+        font-size: 1rem;
+        color: #6c757d;
+        margin: 0.5rem 0;
+      }
+
+      &--date {
+        font-size: 0.875rem;
+        color: #6c757d;
+      }
+
+      &--status {
+        font-size: 0.875rem;
+        color: #007bff;
+        margin-top: 0.5rem;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .dashboard__btn {
+      width: 100%;
+      max-width: none;
+    }
+  }
+}

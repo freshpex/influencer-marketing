@@ -1,15 +1,9 @@
 import React, { useState } from "react";
 import { faSquareMinus } from "@fortawesome/free-solid-svg-icons";
-
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
-import {
-  faInstagram,
-  faTiktok,
-  faYoutube,
-} from "@fortawesome/free-brands-svg-icons";
+import { faInstagram, faTiktok, faYoutube } from "@fortawesome/free-brands-svg-icons";
 import ToDo from "../components/ToDo";
-
+import "../styles/projectmodalpageonesubmitted.scss";
 const moment = require("moment");
 
 const ProjectModalPageOneSubmitted = ({
@@ -24,11 +18,10 @@ const ProjectModalPageOneSubmitted = ({
   deadline,
   onClose,
 }) => {
-  // Influencer has posted deliverables
   const [postedContentSuccess, setPostedContentSuccess] = useState(false);
 
   return (
-    <div className="project-modal-page-wrapper">
+    <div className="project-modal-page-one-submitted">
       <div className="to-do">
         <div className="to-do-left">
           <div>
@@ -80,7 +73,6 @@ const ProjectModalPageOneSubmitted = ({
             ) : (
               ""
             )}
-            {/* If the content has been posted and the influencer is waiting to be paid */}
             {status === "awaiting project payment" ? (
               <>
                 <p>
@@ -118,7 +110,6 @@ const ProjectModalPageOneSubmitted = ({
             ) : (
               ""
             )}
-            {/* Deadline */}
             <p className="">
               {status.toLowerCase() === "ready to publish"
                 ? `Deadline: ${moment(reviewDeadline).format(
@@ -126,7 +117,6 @@ const ProjectModalPageOneSubmitted = ({
                   )}`
                 : ""}
             </p>
-            {/* Influncer: Notify the brand that you have published the deliverables */}
             {role.includes(2000) &&
             status.toLowerCase() === "ready to publish" &&
             !postedContentSuccess ? (

@@ -18,7 +18,29 @@
     height: 100vh;
     display: flex;
     flex-direction: column;
-    padding: 50px;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #fefcfb;
+    max-width: 50%;
+    margin: auto;
+    overflow-y: auto;
+    max-height: 100vh;
+
+    @media (max-width: 1200px) {
+      max-width: 70%;
+    }
+
+    @media (max-width: 768px) {
+      max-width: 90%;
+      padding: 1rem;
+    }
+
+    @media (max-width: 480px) {
+      max-width: 100%;
+      padding: 0.5rem;
+      border-radius: 0;
+    }
   }
 }
 
@@ -37,6 +59,7 @@
   padding: 0 100px 0 50px;
   font-size: 0.8rem;
   width: 70vw;
+  gap: 1rem;
 
   &--small {
     width: 30vw;
@@ -150,6 +173,10 @@
     &--password {
       margin-bottom: 0.2rem;
     }
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
   }
 
   &__text {
@@ -167,6 +194,9 @@
       font-family: "SF Pro";
       font-size: 48px;
       margin-bottom: 0.5rem;
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
     }
 
     &--subheader {
@@ -175,6 +205,9 @@
       &-large {
         font-size: 36px;
       }
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
     }
     &--center {
       text-align: center;
@@ -302,6 +335,61 @@
         overflow: hidden;
       }
     }
+  }
+}
+
+.overlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn-container--right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-hide {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.btn-cta {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &--active {
+    background-color: #007bff;
+    color: #fff;
+  }
+
+  &--inactive {
+    background-color: #ccc;
+    color: #666;
+  }
+
+  &--medium {
+    font-size: 1rem;
+  }
+}
+
+.btn-dotted {
+  background: none;
+  border: 2px dotted #007bff;
+  padding: 0.75rem 1.5rem;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &--large {
+    font-size: 1.25rem;
   }
 }
 

@@ -1,12 +1,10 @@
 import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-
-import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
-
-import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
+import { faCircleExclamation, faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import greyCircle from "../assets/greycircle.jpg";
 import axios from "../api/axios";
 import ToDoList from "../components/ToDoList";
+import "../styles/projectmodalpageoneinprogress.scss";
 
 const ADD_PROJECT_IMAGES_URL = "/api/addprojectimage";
 
@@ -21,17 +19,13 @@ const ProjectModalPageOneInProgress = ({
   handleSubmit,
 }) => {
   const [showSubmitDraft, setShowSubmitDraft] = useState(false);
-
   const [showUploadSuccess, setShowUploadSuccess] = useState(false);
   const [showRequestReview, setShowRequestReview] = useState(false);
-
   const [socialExample, setSocialExample] = useState("");
   const [uploadSuccessMsg, setUploadSuccessMsg] = useState("");
-
   const [selectedFile, setSelectedFile] = useState();
   const [isFilePicked, setIsFilePicked] = useState(false);
   const [awsImage, setAwsImage] = useState("");
-  const [project, setProject] = useState("");
   const [errMsg, setErrMsg] = useState("");
 
   const uploadImgFileHandler = (e) => {
@@ -108,7 +102,7 @@ const ProjectModalPageOneInProgress = ({
   };
 
   return (
-    <div className="project-modal-page-wrapper">
+    <div className="project-modal-page-one-inprogress">
       <div className="to-do">
         <div className="to-do-left">
           <ToDoList
@@ -122,16 +116,13 @@ const ProjectModalPageOneInProgress = ({
           {status !== "brand reviewing" ? (
             <div className="to-do__card">
               <div className="guidelines-card__header">
-                {/* Left Icon */}
                 <FontAwesomeIcon
                   icon={faCircleExclamation}
                   className="icon-highlight guidelines-card__flex-one"
                 />
-                {/* Middle Text */}
                 <div className="guidelines-card__flex-two">
                   <p className="to-do__title">Submit Draft</p>
                 </div>
-                {/* Toggle Button */}
                 <button
                   type="button"
                   className="guidelines-card__flex-three guidelines-card__btn-expand"
@@ -140,21 +131,14 @@ const ProjectModalPageOneInProgress = ({
                   }}
                 >
                   {showSubmitDraft ? (
-                    <>
-                      <FontAwesomeIcon icon={faAngleUp} />
-                    </>
+                    <FontAwesomeIcon icon={faAngleUp} />
                   ) : (
-                    <>
-                      <FontAwesomeIcon icon={faAngleDown} />
-                    </>
+                    <FontAwesomeIcon icon={faAngleDown} />
                   )}
                 </button>
               </div>
               {showSubmitDraft ? (
-                <form
-                  className="form form--small"
-                  encType="multipart/form-data"
-                >
+                <form className="form form--small" encType="multipart/form-data">
                   <label htmlFor="avatar" className="form__label">
                     <input
                       type="file"

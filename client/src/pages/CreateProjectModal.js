@@ -20,12 +20,17 @@ import CreateProjectSummary from "./CreateProjectSummary";
 const MODAL_STYLES = {
   position: "fixed",
   top: "50%",
-  right: "0%",
-  transform: "translate(0%, -50%)",
-  backgroundColor: "#fefcfb",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  backgroundColor: "#ffffff",
   zIndex: 1000,
   overflowY: "auto",
-  maxHeight: "100vh",
+  maxHeight: "90vh",
+  width: "90%",
+  maxWidth: "800px",
+  padding: "2rem",
+  borderRadius: "15px",
+  boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
 };
 
 const CREATEPROJECT_URL = "/api/createproject";
@@ -342,11 +347,16 @@ const CreateProjectModal = ({
         withCredentials: true,
       });
 
-      setUploadSuccessMsg(
-        `Example image for ${
-          socialExample[0].toUpperCase() + socialExample.slice(1)
-        } was succesfully uploaded! You may add more files for other socials.`
-      );
+      if (socialExample && socialExample.length > 0) {
+        setUploadSuccessMsg(
+          `Example image for ${
+            socialExample[0].toUpperCase() + socialExample.slice(1)
+          } was successfully uploaded! You may add more files for other socials.`
+        );
+      } else {
+        setUploadSuccessMsg("image was successfully uploaded!");
+      }
+
       console.log(
         "The example image was added to the project",
         response.data.project
@@ -366,15 +376,13 @@ const CreateProjectModal = ({
 
   if (!isOpen) return null;
   return ReactDOM.createPortal(
-    // #to-do: switch from in-line style to className style
-    <div style={OVERLAY_STYLES} className="">
+    <div style={OVERLAY_STYLES} className="overlay">
       <div style={MODAL_STYLES} className="create-project-modal">
         <div className="btn-container btn-container--right">
           <button className="btn-hide" onClick={onClose} type="button">
             <FontAwesomeIcon icon={faX} className="icon-left" />
           </button>
         </div>
-        {/*  */}
         <form className="form">
           <h2 className="form__text form__text--header">
             {!showSuccess ? "Create a Campaign" : "Success!"}

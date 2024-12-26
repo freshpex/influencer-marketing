@@ -28,10 +28,17 @@ const UPDATEPROJECT_URL = "/api/updateproject";
 const MODAL_STYLES = {
   position: "fixed",
   top: "50%",
-  right: "0%",
-  transform: "translate(0%, -50%)",
-  backgroundColor: "#fefcfb",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  backgroundColor: "#ffffff",
   zIndex: 1000,
+  width: "90%",
+  maxWidth: "800px",
+  padding: "2rem",
+  borderRadius: "15px",
+  boxShadow: "0 4px 8px rgba(0, 0, 0, 0.1)",
+  overflowY: "auto",
+  maxHeight: "90vh",
 };
 
 const ProjectModal = ({

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import StripeContainer from "./StripeContainer";
+import "../styles/projectmodalpayment.scss";
 
 const ProjectModalPayment = ({ paymentPrice, project, paymentMethod }) => {
   const [paymentSuccess, setPaymentSuccess] = useState(false);
@@ -9,7 +10,7 @@ const ProjectModalPayment = ({ paymentPrice, project, paymentMethod }) => {
   };
 
   return (
-    <div className="project-modal-page-wrapper">
+    <div className="project-modal-payment">
       <div className="page">
         <p className="form__label">Payment</p>
         {paymentSuccess ? (

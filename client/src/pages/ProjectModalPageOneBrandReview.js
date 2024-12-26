@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { faPencil, faSquareMinus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import "../styles/projectmodal.scss";
-import "../styles/createprojectmodal.scss";
+import "../styles/projectmodalpageonebrandreview.scss";
 import ToDoList from "../components/ToDoList";
 import Tasks from "../components/Tasks";
 const ProjectModalPageOneBrandReview = ({
@@ -28,7 +27,7 @@ const ProjectModalPageOneBrandReview = ({
   const [reviewSuccessMsg, setReviewSuccessMsg] = useState(false);
 
   return (
-    <div className="project-modal-page-wrapper">
+    <div className="project-modal-page-one-brand-review">
       <div className="to-do">
         <div className="to-do-left">
           <ToDoList

@@ -4,12 +4,12 @@ import {
   faTiktok,
   faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
-
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import "../styles/projectmodalpagethree.scss";
 
-const ProjectModalPageTwo = ({ instagramTask, tiktokTask, youtubeTask }) => {
+const ProjectModalPageThree = ({ instagramTask, tiktokTask, youtubeTask }) => {
   return (
-    <div className="project-modal-page-wrapper">
+    <div className="project-modal-page-three">
       <div className="page">
         {instagramTask ? (
           <>
@@ -55,4 +55,4 @@ const ProjectModalPageTwo = ({ instagramTask, tiktokTask, youtubeTask }) => {
   );
 };
 
-export default ProjectModalPageTwo;
+export default ProjectModalPageThree;

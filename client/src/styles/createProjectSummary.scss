@@ -1,0 +1,97 @@
+.preview {
+  &__header {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .preview-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1rem;
+
+    .preview-wrapper {
+      display: flex;
+      flex-direction: row;
+      gap: 2rem;
+
+      .preview-left,
+      .preview-right {
+        flex: 1;
+      }
+
+      .preview-col {
+        margin-bottom: 2rem;
+
+        .preview-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 1rem;
+
+          .form__label {
+            font-size: 1.25rem;
+            font-weight: bold;
+          }
+        }
+
+        .preview-table {
+          width: 100%;
+          border-collapse: collapse;
+
+          &__tbody {
+            .preview-table__tr {
+              border-bottom: 1px solid #dee2e6;
+
+              .preview-table__th,
+              .preview-table__td {
+                padding: 0.75rem;
+                text-align: left;
+                vertical-align: top;
+              }
+
+              .preview-table__th {
+                width: 30%;
+                font-weight: bold;
+                color: #343a40;
+              }
+
+              .preview-table__td {
+                width: 70%;
+                color: #6c757d;
+              }
+
+              &--contract {
+                padding: 1rem;
+                background-color: #f8f9fa;
+                border-radius: 4px;
+                color: #343a40;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .form__instructions {
+    &--center {
+      text-align: center;
+    }
+
+    &--large {
+      font-size: 1.25rem;
+      margin-top: 2rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .preview-container {
+      .preview-wrapper {
+        flex-direction: column;
+      }
+    }
+  }
+}

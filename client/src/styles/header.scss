@@ -4,6 +4,7 @@
 
 .header {
   @apply flex justify-between items-center bg-white p-4 shadow-md;
+  margin-top: 0;
 }
 
 .header-left {

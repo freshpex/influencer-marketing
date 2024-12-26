@@ -7,7 +7,7 @@ import {
   faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import "../styles/chippycheckbox.scss";
+import "../styles/newcollabs.scss";
 const moment = require("moment");
 
 // to do: make current projects the entire Projects database.
@@ -209,7 +209,7 @@ const NewCollabs = ({ currentProjects, expandProject }) => {
                       Due Date: {moment(project.deadline).format("MMMM Do YYYY")}
                     </h6>
 
-                    <div className="">
+                    <div className="project-container__icons">
                       {project.instagramTask ? (
                         <FontAwesomeIcon
                           className="icon-left"
@@ -273,7 +273,7 @@ const NewCollabs = ({ currentProjects, expandProject }) => {
                       Due Date: {moment(project.deadline).format("MMMM Do YYYY")}
                     </h6>
 
-                    <div className="">
+                    <div className="project-container__icons">
                       {project.instagramTask ? (
                         <FontAwesomeIcon
                           className="icon-left"

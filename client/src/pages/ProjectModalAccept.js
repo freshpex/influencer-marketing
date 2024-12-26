@@ -1,22 +1,23 @@
 import React from "react";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import "../styles/projectmodalaccept.scss";
 
-const ProjectModalPageTwo = ({ acceptProject, showSuccess, cancel, onClose }) => {
+const ProjectModalAccept = ({ acceptProject, showSuccess, cancel, onClose }) => {
   return (
-    <div className="project-modal-page-wrapper">
+    <div className="project-modal-accept">
       {!showSuccess ? (
         <>
-          <h1 className="project-modal__heading project-modal__heading--medium">
+          <h1 className="project-modal-accept__heading">
             Are you sure you want to accept this campaign?
           </h1>
-          <div className="btn-container btn-container--full btn-container--center">
-            <button className="btn-negotiate" onClick={cancel}>
+          <div className="project-modal-accept__btn-container">
+            <button className="project-modal-accept__btn project-modal-accept__btn--cancel" onClick={cancel}>
               Cancel
             </button>
             <button
               type="button"
-              className="btn-accept"
+              className="project-modal-accept__btn project-modal-accept__btn--accept"
               onClick={(e) => {
                 acceptProject(e);
               }}
@@ -28,15 +29,15 @@ const ProjectModalPageTwo = ({ acceptProject, showSuccess, cancel, onClose }) =>
         </>
       ) : (
         <>
-          <div className="project-modal-page__group project-modal-page__group--center">
-            <h1 className="project-modal__heading project-modal__heading--medium">
+          <div className="project-modal-accept__success">
+            <h1 className="project-modal-accept__heading">
               Success!
             </h1>
-            <p>
+            <p className="project-modal-accept__text">
               You can get started on this campaign. Make sure <br /> to follow
               the guidelines during content creation.
             </p>
-            <button className="btn-accept" onClick={onClose}>
+            <button className="project-modal-accept__btn project-modal-accept__btn--ok" onClick={onClose}>
               Ok
             </button>
           </div>
@@ -46,4 +47,4 @@ const ProjectModalPageTwo = ({ acceptProject, showSuccess, cancel, onClose }) =>
   );
 };
 
-export default ProjectModalPageTwo;
+export default ProjectModalAccept;

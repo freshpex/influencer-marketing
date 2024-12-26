@@ -1,0 +1,134 @@
+.project-modal-page-four {
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: auto;
+  text-align: center;
+
+  .project-modal-page__group {
+    margin-bottom: 1.5rem;
+
+    &--guidelines {
+      margin-bottom: 2rem;
+    }
+
+    &__label {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 0.5rem;
+    }
+
+    .examples-container {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 1rem;
+
+      &__example {
+        text-align: center;
+
+        &__image {
+          width: 100px;
+          height: 100px;
+          border-radius: 10px;
+          object-fit: cover;
+          margin-bottom: 0.5rem;
+        }
+
+        &__text {
+          font-size: 1rem;
+          color: #666;
+        }
+      }
+    }
+  }
+
+  .label-row-container {
+    display: flex;
+    justify-content: space-between;
+
+    &--justify-left {
+      justify-content: flex-start;
+    }
+
+    &--guidelines {
+      margin-top: 2rem;
+    }
+
+    .label-col-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      &--guidelines {
+        width: 48%;
+      }
+
+      .project-modal-page__group {
+        &--guidelines {
+          margin-bottom: 1rem;
+        }
+
+        .keywords-container {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+
+          &--guidelines {
+            margin-top: 0.5rem;
+          }
+
+          .keywords-item {
+            background-color: #f1f1f1;
+            border-radius: 5px;
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            color: #333;
+
+            .keywords-text {
+              font-weight: bold;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+
+    .project-modal-page__group {
+      &__label {
+        font-size: 1rem;
+      }
+
+      .examples-container {
+        flex-direction: column;
+        align-items: center;
+
+        &__example {
+          margin-bottom: 1rem;
+
+          &__image {
+            width: 80px;
+            height: 80px;
+          }
+
+          &__text {
+            font-size: 0.875rem;
+          }
+        }
+      }
+    }
+
+    .label-row-container {
+      flex-direction: column;
+
+      .label-col-container {
+        width: 100%;
+      }
+    }
+  }
+}

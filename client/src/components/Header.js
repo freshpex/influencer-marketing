@@ -11,8 +11,15 @@ import AuthContext from "../context/AuthProvider";
 import "../styles/header.scss";
 import useFetchUserAndProjects from "../hooks/useFetchUserAndProjects";
 import Spinner from "./Spinner";
+import SideBar from "./SideBar";
 
-const Header = () => {
+const Header = ({
+  showActiveProjects,
+  setShowNewCollabs,
+  setShowActiveProjects,
+  showNewCollabs,
+  handleLogout,
+}) => {
   const { user, loading } = useFetchUserAndProjects();
   const { auth, setAuth } = useAuth(AuthContext);
   const navigate = useNavigate();
@@ -50,68 +57,58 @@ const Header = () => {
 
   return (
     <header className="header">
-      {user?.hasUpdatedProfile ? (
-        <>
-          <div className="header-left">
-            <div className="header-left__search">
-              <input
-                type="text"
-                placeholder="Search..."
-                className="header-left__search-input"
+      <div className="lg:hidden">
+        <SideBar
+          showActiveProjects={showActiveProjects}
+          setShowNewCollabs={setShowNewCollabs}
+          setShowActiveProjects={setShowActiveProjects}
+          showNewCollabs={showNewCollabs}
+          handleLogout={handleLogout}
+        />
+      </div>
+      <div className="header-left">
+        <div className="header-left__search">
+          <input
+            type="text"
+            placeholder="Search..."
+            className="header-left__search-input"
+          />
+          <FontAwesomeIcon icon={faSearch} className="header-left__search-icon" />
+        </div>
+      </div>
+
+      <div className="header-right">
+        <FontAwesomeIcon icon={faBell} className="header-right__icon" />
+        <div className="relative" ref={dropdownRef}>
+          <button onClick={toggleDropdown} className="header-right__icon">
+            {user?.avatar ? (
+              <img
+                className="header-right__avatar"
+                src={user.avatar}
+                alt="profile"
               />
-              <FontAwesomeIcon icon={faSearch} className="header-left__search-icon" />
+            ) : (
+              <FontAwesomeIcon icon={faUserCircle} />
+            )}
+          </button>
+          {dropdownOpen && (
+            <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50">
+              <nav className="flex flex-col items-start p-4 space-y-4 text-lg">
+                <Link to="/dashboard" onClick={toggleDropdown} className="dropdown-link">Dashboard</Link>
+                <Link to="/upcoming" onClick={toggleDropdown} className="dropdown-link">Upcoming Collabs</Link>
+                <Link to="/changepassword" onClick={toggleDropdown} className="dropdown-link">Change Password</Link>
+                <Link to="/updateprofile" onClick={toggleDropdown} className="dropdown-link">Update Profile</Link>
+                <button
+                  onClick={handleSignOut}
+                  className="form__btn-dotted w-full text-left"
+                >
+                  Sign Out
+                </button>
+              </nav>
             </div>
-          </div>
-
-          <div className="header-right">
-            <FontAwesomeIcon icon={faBell} className="header-right__icon" />
-            <div className="relative" ref={dropdownRef}>
-              <button onClick={toggleDropdown} className="header-right__icon">
-                {user?.avatar ? (
-                  <img
-                    className="header-right__avatar"
-                    src={user.avatar}
-                    alt="profile"
-                  />
-                ) : (
-                  <FontAwesomeIcon icon={faUserCircle} />
-                )}
-              </button>
-              {dropdownOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50">
-                  <nav className="flex flex-col items-start p-4 space-y-4 text-lg">
-                    <Link to="/dashboard" onClick={toggleDropdown} className="dropdown-link">Dashboard</Link>
-                    <Link to="/upcoming" onClick={toggleDropdown} className="dropdown-link">Upcoming Collabs</Link>
-                    <Link to="/changepassword" onClick={toggleDropdown} className="dropdown-link">Change Password</Link>
-                    <Link to="/updateprofile" onClick={toggleDropdown} className="dropdown-link">Update Profile</Link>
-                    <button
-                      onClick={handleSignOut}
-                      className="form__btn-dotted w-full text-left"
-                    >
-                      Sign Out
-                    </button>
-                  </nav>
-                </div>
-              )}
-            </div>
-          </div>
-        </>
-      ) : (
-        <>
-          <h2 className="header-left__greeting">
-            Welcome, {user?.firstName}. 👋
-          </h2>
-
-          <p className="register__text register__text--subtle">
-            <Link
-              to="/updateprofile"
-              className="register__text register__text--subtle text--underline"
-            >
-              Please update your profile!
-            </Link>
-          </p>
-        </>
-      )}
+          )}
+        </div>
+      </div>
     </header>
   );
 };
