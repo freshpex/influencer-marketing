@@ -274,7 +274,7 @@ const ProjectModal = ({
 
   if (!isOpen) return null;
   return ReactDOM.createPortal(
-    <div style={OVERLAY_STYLES} className="">
+    <div style={OVERLAY_STYLES} className="project-modal-page-wrapper">
       <div style={MODAL_STYLES} className="project-modal">
         <div className="stack">
           <img src={holidayBackground} alt="" className="stack__under" />

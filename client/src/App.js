@@ -1,13 +1,11 @@
 import { Route, Routes } from "react-router-dom";
-import Register from "./components/Register";
+import Register from "./pages/Register";
 import Login from "./components/Login";
-import ErrorPage from "./components/ErrorPage";
+import ErrorPage from "./pages/ErrorPage";
 import ChangePassword from "./components/ChangePassword";
-import UpdateProfile from "./components/UpdateProfile";
-import Layout from "./components/Layout";
-import Unauthorized from "./components/Unauthorized";
-import Links from "./components/Links";
-import Dashboard from "./components/Dashboard";
+import UpdateProfile from "./pages/UpdateProfile";
+import Unauthorized from "./pages/Unauthorized";
+import Dashboard from "./pages/Dashboard";
 import RequireAuth from "./components/RequireAuth";
 import TestForm from "./components/TestForm";
 import TestLogin from "./components/TestLogin";
@@ -27,7 +25,6 @@ const App = () => {
       <Route path="testform" element={<TestForm />} />
       <Route path="testlogin" element={<TestLogin />} />
       <Route path="login" element={<Login />} />
-      <Route path="links" element={<Links />} />
       <Route path="changepassword" element={<ChangePassword />} />
       <Route path="unauthorized" element={<Unauthorized />} />
 

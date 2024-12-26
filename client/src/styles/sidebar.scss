@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.sidebar {
+  @apply bg-gray-800 text-white h-full fixed lg:relative lg:w-64;
+}
+
+.sidebar-header {
+  @apply flex items-center justify-between p-4 lg:hidden;
+}
+
+.sidebar-logo {
+  @apply flex items-center justify-center;
+}
+
+.sidebar-logo img {
+  @apply w-12 h-12;
+}
+
+.sidebar-logo-text {
+  @apply w-32 h-12;
+}
+
+.sidebar-nav {
+  @apply mt-4;
+}
+
+.sidebar-nav ul {
+  @apply space-y-2;
+}
+
+.sidebar-nav li {
+  @apply block w-full text-left px-4 py-2 rounded-lg;
+}
+
+.sidebar-nav li.active {
+  @apply bg-indigo-600;
+}
+
+.sidebar-nav li:hover {
+  @apply hover:bg-indigo-500;
+}

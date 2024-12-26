@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-
 import ReactDOM from "react-dom";
 import {
   faUser,
@@ -8,9 +7,7 @@ import {
   faSquareMinus,
   faX,
 } from "@fortawesome/free-solid-svg-icons";
-
 import { faCalendar } from "@fortawesome/free-regular-svg-icons";
-
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import useAuth from "../hooks/useAuth";
 import axios from "../api/axios";
@@ -27,6 +24,8 @@ const MODAL_STYLES = {
   transform: "translate(0%, -50%)",
   backgroundColor: "#fefcfb",
   zIndex: 1000,
+  overflowY: "auto",
+  maxHeight: "100vh",
 };
 
 const CREATEPROJECT_URL = "/api/createproject";
@@ -290,39 +289,34 @@ const CreateProjectModal = ({
 
   const handleAwsUpload = async (e, type) => {
     e.preventDefault();
-    let amazonURL;
     let file;
-    let contentType;
-    // get secure url from server
     if (type === "image") {
       file = selectedFile;
-      contentType = "multipart/form-data";
     }
+
     try {
       const res = await axios.get("/api/s3");
-      amazonURL = res.data.url;
-      console.log("got the secure url from S3", amazonURL);
+      const { uploadURL } = res.data;
+      console.log("got the secure url from Supabase S3", uploadURL);
+
+      await fetch(uploadURL, {
+        method: "PUT",
+        headers: {
+          "Content-Type": file.type,
+        },
+        body: file,
+      });
+
+      if (type === "image") {
+        const imageURL = uploadURL.split("?")[0];
+        console.log(imageURL);
+
+        setAwsImage(imageURL);
+
+        updateProjectExamples(imageURL);
+      }
     } catch (error) {
       console.log(error);
-    }
-
-    // post the image to S3
-    await fetch(amazonURL, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-      // withCredentials: true,
-      body: file,
-    });
-
-    if (type === "image") {
-      const imageURL = amazonURL.split("?")[0];
-      console.log(imageURL);
-
-      setAwsImage(imageURL);
-
-      updateProjectExamples(imageURL);
     }
   };
 
@@ -824,11 +818,7 @@ const CreateProjectModal = ({
                     setShowContractPayment(true);
                   }}
                   type="button"
-                  disabled={
-                    deliverableOneSocial && deliverableOneDescription
-                      ? false
-                      : true
-                  }
+                  disabled={deliverableOneSocial && deliverableOneDescription ? false : true}
                   className={
                     deliverableOneSocial && deliverableOneDescription
                       ? "btn-cta btn-cta--medium btn-cta--active"

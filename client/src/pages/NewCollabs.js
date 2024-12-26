@@ -38,18 +38,6 @@ const NewCollabs = ({ currentProjects, expandProject }) => {
     getallNewProjects();
   }, []);
 
-  // on page load, only show projects without an influencer
-  // wrong: only shows user's projects with no influencer
-  // useEffect(() => {
-  //   const noInfluencerProjects = currentProjects.filter(
-  //     (project) => !project.influencerAssigned
-  //   );
-
-  //   setDisplayProjects(noInfluencerProjects);
-  // }, [currentProjects]);
-
-  // Search by Property Value
-
   // Search by Contains Keys
   const filterProjectByQuery = (query, queryType) => {
     setTextQuery(query);
@@ -184,126 +172,140 @@ const NewCollabs = ({ currentProjects, expandProject }) => {
           </div>
         </form>
       </div>
-      <section className="project-container">
-        {filteredProjects?.length === 0 || filteredProjects === undefined ? (
-          <>
-            {displayProjects?.map((project, i) => (
-              <button
-                onClick={() => {
-                  expandProject(project);
-                }}
-                className="dashboard__btn"
-                key={project._id}
-              >
-                <div className="img-container">
-                  <img
-                    src={projectCard}
-                    alt="project example"
-                    className="project-container__img"
-                  />
+      <div className="project-container-wrapper">
+        <section className="project-container">
+          {filteredProjects?.length === 0 || filteredProjects === undefined ? (
+            <>
+              {displayProjects?.map((project, i) => (
+                <button
+                  onClick={() => {
+                    expandProject(project);
+                  }}
+                  className="dashboard__btn"
+                  key={project._id}
+                >
+                  <div className="img-container">
+                    <img
+                      src={projectCard}
+                      alt="project example"
+                      className="project-container__img"
+                    />
 
-                  <p className="img-container__text">
-                    {project.paymentProduct ? "🎁 Gifted" : ""}
-                  </p>
-                </div>
-                <div className="project-container__text-container">
-                  <h4 className="project-container__text project-container__text--company">
-                    {project.company}
-                  </h4>
-                  <h5 className="project-container__text project-container__text--title">
-                    {" "}
-                    {project.title.length > 20
-                      ? project.title.slice(0, 20).concat("...")
-                      : project.title}
-                  </h5>
-                  <h6 className="project-container__text project-container__text--date">
-                    Due Date: {moment(project.deadline).format("MMMM Do YYYY")}
-                  </h6>
-
-                  <div className="">
-                    {project.instagramTask ? (
-                      <FontAwesomeIcon
-                        className="icon-left"
-                        icon={faInstagram}
-                      />
-                    ) : (
-                      ""
-                    )}
-                    {project.tiktokTask ? (
-                      <FontAwesomeIcon className="icon-left" icon={faTiktok} />
-                    ) : (
-                      ""
-                    )}
-                    {project.youtubeTask ? (
-                      <FontAwesomeIcon className="icon-left" icon={faYoutube} />
-                    ) : (
-                      ""
-                    )}
+                    <p className="img-container__text">
+                      {project.paymentProduct ? "🎁 Gifted" : ""}
+                    </p>
                   </div>
-                </div>
-              </button>
-            ))}
-          </>
-        ) : (
-          <>
-            {filteredProjects?.map((project, i) => (
-              <button
-                onClick={() => {
-                  expandProject(project);
-                }}
-                className="dashboard__btn"
-              >
-                <div className="img-container">
-                  <img
-                    src={projectCard}
-                    alt="project example"
-                    className="project-container__img"
-                  />
+                  <div className="project-container__text-container">
+                    <h4 className="project-container__text project-container__text--company">
+                      {project.company}
+                    </h4>
+                    <h5 className="project-container__text project-container__text--title">
+                      {" "}
+                      {project.title.length > 20
+                        ? project.title.slice(0, 20).concat("...")
+                        : project.title}
+                    </h5>
+                    <h6 className="project-container__text project-container__text--date">
+                      Due Date: {moment(project.deadline).format("MMMM Do YYYY")}
+                    </h6>
 
-                  <p className="img-container__text">
-                    {project.paymentProduct ? "🎁 Gifted" : ""}
-                  </p>
-                </div>
-                <div className="project-container__text-container">
-                  <h4 className="project-container__text project-container__text--company">
-                    {project.company}
-                  </h4>
-                  <h5 className="project-container__text project-container__text--title">
-                    {" "}
-                    {project.title.length > 20
-                      ? project.title.slice(0, 20).concat("...")
-                      : project.title}
-                  </h5>
-                  <h6 className="project-container__text project-container__text--date">
-                    Due Date: {moment(project.deadline).format("MMMM Do YYYY")}
-                  </h6>
-
-                  <div className="">
-                    {project.instagramTask ? (
-                      <FontAwesomeIcon
-                        className="icon-left"
-                        icon={faInstagram}
-                      />
-                    ) : (
-                      ""
-                    )}
-                    {project.tiktokTask ? (
-                      <FontAwesomeIcon className="icon-left" icon={faTiktok} />
-                    ) : (
-                      ""
-                    )}
-                    {project.youtubeTask ? (
-                      <FontAwesomeIcon className="icon-left" icon={faYoutube} />
-                    ) : (
-                      ""
-                    )}
+                    <div className="">
+                      {project.instagramTask ? (
+                        <FontAwesomeIcon
+                          className="icon-left"
+                          icon={faInstagram}
+                        />
+                      ) : (
+                        ""
+                      )}
+                      {project.tiktokTask ? (
+                        <FontAwesomeIcon
+                          className="icon-left"
+                          icon={faTiktok}
+                        />
+                      ) : (
+                        ""
+                      )}
+                      {project.youtubeTask ? (
+                        <FontAwesomeIcon
+                          className="icon-left"
+                          icon={faYoutube}
+                        />
+                      ) : (
+                        ""
+                      )}
+                    </div>
                   </div>
-                </div>
-              </button>
-            ))}
-          </>
-        )}
-      </section>
+                </button>
+              ))}
+            </>
+          ) : (
+            <>
+              {filteredProjects?.map((project, i) => (
+                <button
+                  onClick={() => {
+                    expandProject(project);
+                  }}
+                  className="dashboard__btn"
+                >
+                  <div className="img-container">
+                    <img
+                      src={projectCard}
+                      alt="project example"
+                      className="project-container__img"
+                    />
+
+                    <p className="img-container__text">
+                      {project.paymentProduct ? "🎁 Gifted" : ""}
+                    </p>
+                  </div>
+                  <div className="project-container__text-container">
+                    <h4 className="project-container__text project-container__text--company">
+                      {project.company}
+                    </h4>
+                    <h5 className="project-container__text project-container__text--title">
+                      {" "}
+                      {project.title.length > 20
+                        ? project.title.slice(0, 20).concat("...")
+                        : project.title}
+                    </h5>
+                    <h6 className="project-container__text project-container__text--date">
+                      Due Date: {moment(project.deadline).format("MMMM Do YYYY")}
+                    </h6>
+
+                    <div className="">
+                      {project.instagramTask ? (
+                        <FontAwesomeIcon
+                          className="icon-left"
+                          icon={faInstagram}
+                        />
+                      ) : (
+                        ""
+                      )}
+                      {project.tiktokTask ? (
+                        <FontAwesomeIcon
+                          className="icon-left"
+                          icon={faTiktok}
+                        />
+                      ) : (
+                        ""
+                      )}
+                      {project.youtubeTask ? (
+                        <FontAwesomeIcon
+                          className="icon-left"
+                          icon={faYoutube}
+                        />
+                      ) : (
+                        ""
+                      )}
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </>
+          )}
+        </section>
+      </div>
     </section>
   );
 };

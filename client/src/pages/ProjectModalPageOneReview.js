@@ -12,7 +12,7 @@ const ProjectModalPageOneReview = ({
   deadline,
 }) => {
   return (
-    <>
+    <div className="project-modal-page-wrapper">
       <div className="page">
         <div className="project-modal-page__group">
           <h4 className="project-modal-page__label">Description</h4>
@@ -31,7 +31,7 @@ const ProjectModalPageOneReview = ({
           </p>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

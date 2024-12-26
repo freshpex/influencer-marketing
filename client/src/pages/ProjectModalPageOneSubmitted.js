@@ -8,7 +8,7 @@ import {
   faTiktok,
   faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
-import ToDo from "./ToDo";
+import ToDo from "../components/ToDo";
 
 const moment = require("moment");
 
@@ -28,7 +28,7 @@ const ProjectModalPageOneSubmitted = ({
   const [postedContentSuccess, setPostedContentSuccess] = useState(false);
 
   return (
-    <>
+    <div className="project-modal-page-wrapper">
       <div className="to-do">
         <div className="to-do-left">
           <div>
@@ -160,7 +160,7 @@ const ProjectModalPageOneSubmitted = ({
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

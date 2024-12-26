@@ -68,7 +68,6 @@ const ActiveProjects = ({ currentProjects, expandProject }) => {
             </p>
           </div>
         </button>
-        // </div>
       ))}
     </section>
   );

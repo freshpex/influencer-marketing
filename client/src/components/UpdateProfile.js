@@ -2,67 +2,52 @@ import React, { useState, useEffect } from "react";
 import axios from "../api/axios";
 import useAuth from "../hooks/useAuth";
 import AuthContext from "../context/AuthProvider";
-
 import { Link } from "react-router-dom";
 import pageOneImg from "../assets/updateprofile.png";
 import pageTwoImg from "../assets/update-profile-photo.png";
 import pageThreeImg from "../assets/update-profile-mediakit.png";
 import greySquare from "../assets/mediakit-grey.png";
 import greyCircle from "../assets/greycircle.jpg";
-import Links from "./Links";
-
-import "../styles/updateprofile.scss";
 import useFetchUserAndProjects from "../hooks/useFetchUserAndProjects";
+import Header from "../components/Header";
 
 const UPDATEPROFILE_URL = "/api/updateprofile";
 const UPDATE_AVATAR_URL = "api/updateavatar";
 const UPDATE_MEDIAKIT_URL = "api/updatemediakit";
 
 const UpdateProfile = () => {
-  // Use authContext to get the current logged in user ? ?
   const { auth } = useAuth(AuthContext);
   const { user } = useFetchUserAndProjects();
-  // If the user is a brand, show page 2 first
+
   useEffect(() => {
     if (auth.roles.includes(3000)) {
       showPageOne(false);
       showPageTwo(true);
     }
   }, [auth.roles]);
-  // backend data holds user data
-  // const [backendData, setBackendData] = useState({
-  //   status: "still fetching user data",
-  // });
 
   const [awsImage, setAwsImage] = useState("");
 
-  // Page One
   const [instagram, setInstagram] = useState("");
   const [tiktok, setTiktok] = useState("");
   const [youtube, setYoutube] = useState("");
 
   const [keywords, setKeywords] = useState(["lifestyle"]);
 
-  // Page 2
   const [selectedFile, setSelectedFile] = useState("");
   const [isFilePicked, setIsFilePicked] = useState(false);
 
-  // Pages
   const [pageOne, showPageOne] = useState(true);
   const [pageTwo, showPageTwo] = useState(false);
   const [pageThree, showPageThree] = useState(false);
 
   const [successMsg, setSuccessMsg] = useState("");
   const [uploadAvatarSuccess, setUploadAvatarSuccess] = useState(false);
-  // get image data from backend on pageload
 
   const [errMsg, setErrMsg] = useState("");
 
-  // Add social media links and niche to profile
   const updateProfileLinks = async (e) => {
     e.preventDefault();
-    console.log("Form Data:", instagram, tiktok, youtube, keywords);
-
     try {
       const payload = JSON.stringify({
         token: localStorage.getItem("token"),
@@ -71,19 +56,12 @@ const UpdateProfile = () => {
         youtube,
         keywords,
       });
-      console.log("Update Profile Payload", payload);
       const response = await axios.post(UPDATEPROFILE_URL, payload, {
         headers: {
           "Content-Type": "application/json",
         },
         withCredentials: true,
       });
-      console.log("Response Received", response.data);
-
-      if (response.status === 200) {
-      } else {
-        alert(response.status);
-      }
       showPageOne(false);
       showPageTwo(true);
     } catch (err) {
@@ -91,13 +69,11 @@ const UpdateProfile = () => {
     }
   };
 
-  // Keyword HTML
   const handleKeyDown = async (e) => {
     if (e.key !== "Enter") return;
     const value = e.target.value;
     if (!value.trim()) return;
     setKeywords([...keywords, value]);
-    console.log(keywords);
     e.target.value = "";
   };
 
@@ -105,7 +81,6 @@ const UpdateProfile = () => {
     setKeywords(keywords.filter((keyword, index) => index !== deleteIndex));
   };
 
-  // New amazon S3
   const handleAwsUpload = async (e, type) => {
     e.preventDefault();
     let file;
@@ -118,10 +93,10 @@ const UpdateProfile = () => {
 
     try {
       const res = await axios.get("/api/s3");
-      const { url } = res.data;
-      console.log("got the secure url from B2", url);
+      const { uploadURL } = res.data;
+      console.log("got the secure url from Supabase S3", uploadURL);
 
-      await fetch(url, {
+      await fetch(uploadURL, {
         method: "PUT",
         headers: {
           "Content-Type": file.type,
@@ -129,7 +104,7 @@ const UpdateProfile = () => {
         body: file,
       });
 
-      const fileURL = `${url.split('?')[0]}?Authorization=${url.split('?')[1].split('=')[1]}`;
+      const fileURL = uploadURL.split("?")[0];
       console.log(fileURL);
 
       if (type === "image") {
@@ -142,44 +117,29 @@ const UpdateProfile = () => {
         setSuccessMsg("✅ File was uploaded!");
       }
     } catch (error) {
-      console.log("Error uploading file to B2", error);
-      setErrMsg("Error uploading file to B2");
+      console.log("Error uploading file to Supabase S3", error);
+      setErrMsg("Error uploading file to Supabase S3");
     }
   };
 
   const uploadImgFileHandler = (e) => {
-    console.log("file was chosen", e.target.files[0]);
-    // const formData = new FormData();
-    // formData.append("avatar", e.target.files[0]);
-    // console.log(...formData);
     setSelectedFile(e.target.files[0]);
     setIsFilePicked(true);
   };
 
-  // After the image ID is received, update the user
   const updateUserAvatar = async (imageID) => {
-    console.log("Image ID", imageID);
     try {
       const payload = JSON.stringify({
         token: localStorage.getItem("token"),
         avatar: imageID,
       });
-      console.log("Update Profile Payload", payload);
       const response = await axios.post(UPDATE_AVATAR_URL, payload, {
         headers: {
           "Content-Type": "application/json",
         },
         withCredentials: true,
       });
-      console.log(
-        "Avatar was added to profile",
-        response.data.userProfile.avatar
-      );
       setUploadAvatarSuccess(true);
-      if (response.status === 200) {
-      } else {
-        alert(response.status);
-      }
     } catch (err) {
       console.log(err);
     }
@@ -187,7 +147,6 @@ const UpdateProfile = () => {
 
   const [mediaKit, setMediaKit] = useState("");
   const uploadMediaKitHandler = (e) => {
-    console.log("File was chosen", e.target.files[0]);
     setMediaKit(e.target.files[0]);
   };
 
@@ -197,22 +156,12 @@ const UpdateProfile = () => {
         token: localStorage.getItem("token"),
         mediaKit: mediaKit,
       });
-      console.log("Update Profile Payload", payload);
       const response = await axios.post(UPDATE_MEDIAKIT_URL, payload, {
         headers: {
           "Content-Type": "application/json",
         },
         withCredentials: true,
       });
-      console.log(
-        "Media kit added to profile",
-        response.data.userProfile.mediaKit
-      );
-
-      if (response.status === 200) {
-      } else {
-        alert(response.status);
-      }
     } catch (err) {
       console.log(err);
     }
@@ -220,10 +169,9 @@ const UpdateProfile = () => {
 
   return (
     <>
+    <Header />
       <main className="app-outer">
         <div className="app-inner--narrow">
-          <Links />
-
           <section className="update-profile">
             <div className="update-profile__container-left">
               <h1 className="heading heading--large">
@@ -356,7 +304,6 @@ const UpdateProfile = () => {
               ) : (
                 ""
               )}
-              {/* Upload Profile Picture  */}
               {pageTwo ? (
                 <>
                   {" "}
@@ -522,24 +469,6 @@ const UpdateProfile = () => {
                     className="update-profile-form"
                     encType="multipart/form-data"
                   >
-                    {/* {isFilePicked && selectedFile.size > 2e6 ? (
-                  <div>
-                    <p className="update-profile__error">
-                      Error: The image size exceeds the 2MB limit!
-                    </p>
-                  </div>
-                ) : (
-                  ""
-                )}
-                {isFilePicked && selectedFile.type !== "image/png" ? (
-                  <div>
-                    <p className="update-profile__error">
-                      Error: The file uploaded is not a .png image!
-                    </p>
-                  </div>
-                ) : (
-                  ""
-                )} */}
                     <label
                       htmlFor="mediakit"
                       className="update-profile__description mb-1"

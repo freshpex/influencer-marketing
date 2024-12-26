@@ -1,4 +1,7 @@
 @use "./partials/index" as *;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 .links {
   &-container {
@@ -23,31 +26,52 @@
   justify-content: space-between;
   width: 100%;
   margin-top: 2rem;
+  @apply flex justify-between items-center bg-white p-4 shadow-md;
   // margin: $margin-top $margin-sides;
   // padding: $margin-top $margin-sides;
 
   &-right {
     display: flex;
     gap: 1rem;
+    @apply flex items-center space-x-4;
     &__img {
       width: 125px;
       height: 43.45px;
+      @apply w-32;
     }
   }
+}
+
+.header-left {
+  @apply flex items-center;
+}
+
+.header-left__title {
+  @apply text-2xl font-bold mr-4;
 }
 
 .socials-container {
   display: flex;
   gap: 0.25rem;
   align-items: center;
+  @apply flex space-x-4;
   &--icon {
     height: 24.75px;
     width: 24.75px;
     color: $text-dark-color;
+    @apply text-gray-600 text-2xl cursor-pointer;
     &:visited {
       color: $text-dark-color;
     }
   }
+}
+
+.form__btn-dotted {
+  @apply bg-transparent border border-white text-white py-2 px-4 rounded-full;
+}
+
+.form__btn-dotted:hover {
+  @apply bg-white text-black;
 }
 
 .everything {

@@ -6,7 +6,7 @@ import { faCircleExclamation } from "@fortawesome/free-solid-svg-icons";
 import { faAngleDown, faAngleUp } from "@fortawesome/free-solid-svg-icons";
 import greyCircle from "../assets/greycircle.jpg";
 import axios from "../api/axios";
-import ToDoList from "./ToDoList";
+import ToDoList from "../components/ToDoList";
 
 const ADD_PROJECT_IMAGES_URL = "/api/addprojectimage";
 
@@ -20,71 +20,55 @@ const ProjectModalPageOneInProgress = ({
   status,
   handleSubmit,
 }) => {
-  // Page One - 2 - In Progress - Task Dropdowns
   const [showSubmitDraft, setShowSubmitDraft] = useState(false);
 
   const [showUploadSuccess, setShowUploadSuccess] = useState(false);
   const [showRequestReview, setShowRequestReview] = useState(false);
 
-  // Copy and Pasta from Create Project Modal BEGIN - upload image
   const [socialExample, setSocialExample] = useState("");
   const [uploadSuccessMsg, setUploadSuccessMsg] = useState("");
 
   const [selectedFile, setSelectedFile] = useState();
   const [isFilePicked, setIsFilePicked] = useState(false);
   const [awsImage, setAwsImage] = useState("");
-  // holds the new project ID after succesful project creation
   const [project, setProject] = useState("");
 
   const uploadImgFileHandler = (e) => {
-    console.log("file was chosen", e.target.files[0]);
     setSelectedFile(e.target.files[0]);
     setIsFilePicked(true);
   };
 
   const handleAwsUpload = async (e, type) => {
     e.preventDefault();
-    let amazonURL;
     let file;
-    let contentType;
-    // get secure url from server
     if (type === "image") {
       file = selectedFile;
-      contentType = "multipart/form-data";
     }
+
     try {
       const res = await axios.get("/api/s3");
-      amazonURL = res.data.url;
-      console.log("got the secure url from S3", amazonURL);
+      const { uploadURL } = res.data;
+      console.log("got the secure url from Supabase S3", uploadURL);
+
+      await fetch(uploadURL, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+        body: file,
+      });
+
+      if (type === "image") {
+        const imageURL = uploadURL.split("?")[0];
+        setAwsImage(imageURL);
+        updateProjectExamples(imageURL);
+      }
     } catch (error) {
       console.log(error);
-    }
-
-    // post the image to S3
-    await fetch(amazonURL, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-      // withCredentials: true,
-      body: file,
-    });
-
-    if (type === "image") {
-      const imageURL = amazonURL.split("?")[0];
-      console.log(imageURL);
-
-      setAwsImage(imageURL);
-
-      updateProjectExamples(imageURL);
     }
   };
 
   const updateProjectExamples = async (imageID, social, type) => {
-    console.log("Image ID", imageID);
-    console.log("Project ID", project._id);
-    console.log("Adding an example to:", socialExample);
-
     try {
       const payload = JSON.stringify({
         projectID: id,
@@ -92,7 +76,6 @@ const ProjectModalPageOneInProgress = ({
         social: socialExample,
         type: "Submission",
       });
-      console.log("Update Profile Payload", payload);
       const response = await axios.post(ADD_PROJECT_IMAGES_URL, payload, {
         headers: {
           "Content-Type": "application/json",
@@ -105,12 +88,7 @@ const ProjectModalPageOneInProgress = ({
           socialExample[0].toUpperCase() + socialExample.slice(1)
         } was succesfully uploaded! You may add more files for other submissions. `
       );
-      console.log(
-        "The example image was added to the project",
-        response.data.project
-      );
 
-      // reset
       setSocialExample("");
 
       if (response.status === 200) {
@@ -121,10 +99,9 @@ const ProjectModalPageOneInProgress = ({
       console.log(err);
     }
   };
-  // Copy and Pasta from CreateProjectModal END
 
   return (
-    <>
+    <div className="project-modal-page-wrapper">
       <div className="to-do">
         <div className="to-do-left">
           <ToDoList
@@ -291,7 +268,7 @@ const ProjectModalPageOneInProgress = ({
           )}
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

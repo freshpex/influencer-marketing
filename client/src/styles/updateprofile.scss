@@ -1,4 +1,15 @@
 @use "partials/index" as *;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.app-outer {
+  @apply flex flex-col items-center;
+}
+
+.app-inner--narrow {
+  @apply w-full max-w-4xl p-4;
+}
 
 .update-profile {
   display: flex;
@@ -6,11 +17,13 @@
   justify-content: space-between;
   gap: 10rem;
   margin-top: 5rem;
+  @apply flex flex-col lg:flex-row items-center lg:items-start;
 
   &__container-left {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    @apply w-full lg:w-1/2 p-4;
   }
 
   &__profile-pic {
@@ -26,6 +39,7 @@
     max-width: 100%;
     height: auto;
     max-height: 81rem;
+    @apply w-full lg:w-1/2 p-4;
   }
 
   &__folder-logo {
@@ -136,6 +150,8 @@
   padding-bottom: 0.5rem;
   font-size: 0.8rem;
   width: 500px;
+  @apply w-full;
+
   &__media-kit {
     &--link {
       text-decoration: underline;
@@ -162,6 +178,7 @@
     font-size: 1rem;
     color: #1f1f1f;
     margin-bottom: 0.1rem;
+    @apply block text-sm font-medium text-gray-700 mb-2;
   }
   &__input {
     font-size: 1rem;
@@ -169,10 +186,12 @@
     border-radius: 0.5rem;
     margin-bottom: 1rem;
     border-radius: 12px;
+    @apply block w-full border border-gray-300 rounded-md py-2 px-3 mb-4;
     &--file {
       width: 200px;
       text-align: center;
       margin: 0.75rem 0;
+      @apply block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100;
       &::file-selector-button {
         border: 1px solid $btn-grey-color;
         border-radius: 15px;
@@ -218,4 +237,48 @@
 
 .dashboard-link {
   text-decoration: none;
+}
+
+.heading--large {
+  @apply text-3xl font-bold mb-4;
+}
+
+.update-profile__description {
+  @apply text-lg mb-4;
+}
+
+.keywords-container {
+  @apply flex flex-wrap gap-2 mb-4;
+}
+
+.keywords-item {
+  @apply bg-gray-200 text-gray-700 rounded-full px-3 py-1 text-sm flex items-center;
+}
+
+.keywords-text {
+  @apply mr-2;
+}
+
+.keywords-delete {
+  @apply cursor-pointer text-red-500;
+}
+
+.flex-col-center {
+  @apply flex flex-col items-center;
+}
+
+.btn-container {
+  @apply flex flex-col items-center;
+}
+
+.btn-container--col {
+  @apply flex-col;
+}
+
+.btn-container--center {
+  @apply justify-center;
+}
+
+.btn-cta {
+  @apply bg-indigo-600 text-white py-2 px-4 rounded-full mb-4;
 }

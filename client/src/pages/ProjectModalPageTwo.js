@@ -13,7 +13,7 @@ const ProjectModalPageTwo = ({
   };
 
   return (
-    <>
+    <div className="project-modal-page-wrapper">
       <div className="page">
         <div className="project-modal-page__group">
           <h4 className="project-modal-page__label">Compensation Type</h4>
@@ -93,7 +93,7 @@ const ProjectModalPageTwo = ({
         </div>
       </section> */}
       </div>
-    </>
+    </div>
   );
 };
 

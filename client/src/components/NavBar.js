@@ -77,10 +77,7 @@ return(
             Testimonials
         </a>
           
-
-    </div>
-
-      <div className= 
+        <div className= 
       {`hidden md:flex items-center gap-8 md:gap-9 lg:gap-8
       text-sm font-semibold
       py-5`}>
@@ -97,6 +94,9 @@ return(
           </a>
 
       </div>
+    </div>
+
+      
 
       <div className="md:hidden">
 
@@ -120,34 +120,53 @@ return(
     
     </div>
 
-    {open ? 
-
-        <div className= 
-        {`md:hidden flex flex-wrap justify-between items-center     
-        text-base font-semibold h-[50px] transition-css
-        px-14 sm:px-40 
-        `}>       
-                
-            <a className="hover:text-myPurple focus:text-myPurple" href="/#services">
-                    Services
-            </a>
-
-            <a className="hover:text-myPurple focus:text-myPurple" href="/#faq">
-                    FAQ
-            </a>
-
-            <a className="hover:text-myPurple focus:text-myPurple" href="/#testimonia">
-                    Testimonials
-            </a>
-            
-        </div>
-
-        :
-
-        <div className= "h-0 transition-css"></div>
-
-        
-        }      
+    {open && (
+          <div className="fixed inset-0 bg-black bg-opacity-75 z-50 flex flex-col items-center justify-center text-white">
+            <button
+              onClick={() => setOpen(false)}
+              className="absolute top-4 right-4 text-white"
+            >
+              <MdOutlineCancel className="h-8 w-8" />
+            </button>
+            <nav className="flex flex-col items-center space-y-6 text-lg">
+              <a
+                className="hover:text-myPurple focus:text-myPurple"
+                href="/#services"
+                onClick={() => setOpen(false)}
+              >
+                Services
+              </a>
+              <a
+                className="hover:text-myPurple focus:text-myPurple"
+                href="/#faq"
+                onClick={() => setOpen(false)}
+              >
+                FAQ
+              </a>
+              <a
+                className="hover:text-myPurple focus:text-myPurple"
+                href="/#testimonials"
+                onClick={() => setOpen(false)}
+              >
+                Testimonials
+              </a>
+              <a
+                href="/login"
+                className="hover:text-myPurple focus:text-myPurple"
+                onClick={() => setOpen(false)}
+              >
+                Sign In
+              </a>
+              <a
+                href="/register"
+                className="bg-myPurple text-gray-100 py-3 px-9 cursor-pointer hover:bg-indigo-700 transition duration-300"
+                onClick={() => setOpen(false)}
+              >
+                Start Free
+              </a>
+            </nav>
+          </div>
+        )}  
       
 </nav>
 

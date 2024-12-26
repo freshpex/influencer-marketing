@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.header {
+  @apply flex justify-between items-center bg-white p-4 shadow-md;
+}
+
+.header-left {
+  @apply flex items-center;
+}
+
+.header-left__title {
+  @apply text-2xl font-bold mr-4;
+}
+
+.header-left__search {
+  @apply relative;
+}
+
+.header-left__search-input {
+  @apply border border-gray-300 rounded-full py-2 px-4 pl-10 w-64;
+}
+
+.header-left__search-icon {
+  @apply absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400;
+}
+
+.header-right {
+  @apply flex items-center space-x-4;
+}
+
+.header-right__create-project {
+  @apply bg-indigo-600 text-white py-2 px-4 rounded-full flex items-center;
+}
+
+.header-right__icon {
+  @apply text-gray-600 text-2xl cursor-pointer;
+}
+
+.header-right__profile {
+  @apply flex items-center;
+}
+
+.header-right__avatar {
+  @apply w-10 h-10 rounded-full;
+}
+
+.form__btn-dotted {
+  @apply bg-transparent border border-gray-300 text-gray-600 py-2 px-4 rounded-full;
+}
+
+.form__btn-dotted:hover {
+  @apply bg-gray-300 text-black;
+}
+
+.dropdown-link {
+  @apply text-gray-700 hover:bg-gray-100 w-full text-left px-4 py-2 rounded-md;
+}
+
+@media (max-width: 768px) {
+  .header-left__search-input {
+    @apply w-full;
+  }
+  .header-right__create-project {
+    @apply text-sm py-1 px-2;
+  }
+  .header-right__icon {
+    @apply text-xl;
+  }
+  .header-right__avatar {
+    @apply w-8 h-8;
+  }
+}

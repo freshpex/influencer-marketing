@@ -3,9 +3,9 @@ import { Outlet } from "react-router-dom";
 import "../styles/register.scss";
 import influencerHeadshot from "../assets/register/black-model-afro.png";
 import signUpImg from "../assets/signup.png";
-import RegisterForm from "./RegisterForm";
-import RegisterSelect from "./RegisterSelect";
-import Links from "./Links";
+import RegisterForm from "../components/RegisterForm";
+import RegisterSelect from "../components/RegisterSelect";
+import Links from "../components/Links";
 
 const Register = () => {
   // Landing page

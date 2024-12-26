@@ -1,14 +1,10 @@
 import React from "react";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-const ProjectModalPageTwo = ({
-  acceptProject,
-  showSuccess,
-  cancel,
-  onClose,
-}) => {
+
+const ProjectModalPageTwo = ({ acceptProject, showSuccess, cancel, onClose }) => {
   return (
-    <>
+    <div className="project-modal-page-wrapper">
       {!showSuccess ? (
         <>
           <h1 className="project-modal__heading project-modal__heading--medium">
@@ -46,7 +42,7 @@ const ProjectModalPageTwo = ({
           </div>
         </>
       )}
-    </>
+    </div>
   );
 };
 
